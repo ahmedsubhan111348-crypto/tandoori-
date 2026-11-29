@@ -1,0 +1,6 @@
+{
+  "name": "TANDOORI RESTAURANT",
+  "description": "Experience the authentic taste of traditional Tandoori cuisine, freshly prepared with premium ingredients, rich spices and the perfect touch of fire.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

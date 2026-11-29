@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #080604;
+  --color-charcoal: #15100C;
+  --color-fire: #E51B16;
+  --color-gold: #D9AD55;
+}
+
+@layer base {
+  html {
+    background-color: #080604;
+    color: #ffffff;
+    font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #080604;
+    overflow-x: hidden;
+  }
+}
+
+/* Desktop custom cursor support when fine pointer is active */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Luxury Obsidian & Metallic Gold Glass Surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(26, 19, 15, 0.8) 0%,
+    rgba(12, 9, 6, 0.88) 100%
+  );
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(217, 173, 85, 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 0 rgba(217, 173, 85, 0.08),
+    0 24px 60px -12px rgba(0, 0, 0, 0.78);
+}
+
+.glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(21, 16, 12, 0.78) 0%,
+    rgba(10, 7, 5, 0.72) 100%
+  );
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 18px 40px -10px rgba(0, 0, 0, 0.75);
+}
+
+.glass-nav-scrolled {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 12, 9, 0.92) 0%,
+    rgba(8, 6, 4, 0.9) 100%
+  );
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border-color: rgba(217, 173, 85, 0.28);
+  box-shadow:
+    inset 0 1px 0 0 rgba(217, 173, 85, 0.22),
+    0 22px 50px -10px rgba(0, 0, 0, 0.9);
+}
+
+.glass-button {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(217, 173, 85, 0.24);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background 200ms ease;
+}
+
+.glass-button::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 55%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(217, 173, 85, 0.32),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.glass-button:hover::after {
+  left: 165%;
+}
+
+.glass-button:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(217, 173, 85, 0.18) 0%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  border-color: rgba(217, 173, 85, 0.56);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    0 10px 28px -6px rgba(217, 173, 85, 0.24);
+}
+
+.fire-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #F02821 0%, #C6120E 100%);
+  border: 1px solid rgba(255, 178, 140, 0.35);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    0 10px 30px -6px rgba(229, 27, 22, 0.58);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.fire-cta::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(217, 173, 85, 0.45),
+    rgba(255, 255, 255, 0.36),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.fire-cta:hover::after {
+  left: 165%;
+}
+
+.fire-cta:hover {
+  border-color: rgba(217, 173, 85, 0.58);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+    0 14px 36px -4px rgba(229, 27, 22, 0.72),
+    0 0 24px -4px rgba(217, 173, 85, 0.32);
+}
+
+/* Gold Light Sweep across Brand Logo & Collaboration Ribbon */
+@keyframes logoGoldSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(280%) skewX(-20deg);
+  }
+}
+
+.animate-logo-sweep {
+  animation: logoGoldSweep 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes flamePulse {
+  0%, 100% {
+    transform: scaleY(1) translateY(0);
+    filter: drop-shadow(0 0 8px rgba(217, 173, 85, 0.45));
+  }
+  50% {
+    transform: scaleY(1.04) translateY(-1px);
+    filter: drop-shadow(0 0 14px rgba(229, 27, 22, 0.62));
+  }
+}
+
+.animate-flame-subtle {
+  transform-origin: bottom center;
+  animation: flamePulse 3.6s ease-in-out infinite;
+}
+
+@keyframes smokeDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0) scale(1.06);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+}
+
+.animate-smoke-slow {
+  animation: smokeDrift 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-smoke-slow,
+  .animate-logo-sweep,
+  .animate-flame-subtle {
+    animation: none;
+  }
+}
